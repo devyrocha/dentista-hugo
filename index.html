@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Hugo Almeida — Consultório Odontológico em Manaus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   DESIGN SYSTEM
+═══════════════════════════════════════════════ */
+:root {
+  --navy:       #0d1f3c;
+  --navy-light: #162d56;
+  --blue:       #1a5fb4;
+  --blue-mid:   #2472d4;
+  --blue-light: #e8f1fb;
+  --teal:       #0e9f8e;
+  --teal-light: #d0f5f1;
+  --gold:       #c5a55a;
+  --gold-light: #f9f3e7;
+  --white:      #ffffff;
+  --off-white:  #f8fafc;
+  --gray-50:    #f1f5f9;
+  --gray-200:   #e2e8f0;
+  --gray-400:   #94a3b8;
+  --gray-600:   #475569;
+  --gray-900:   #0f172a;
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Outfit', sans-serif;
+
+  --radius-sm: 8px;
+  --radius:    16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow-sm:  0 1px 4px rgba(13,31,60,0.07);
+  --shadow-md:  0 4px 20px rgba(13,31,60,0.10);
+  --shadow-lg:  0 12px 48px rgba(13,31,60,0.14);
+  --shadow-xl:  0 24px 80px rgba(13,31,60,0.18);
+
+  --nav-h: 76px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--gray-900);
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ═══════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  transition: var(--transition);
+}
+#navbar.scrolled {
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 var(--gray-200), var(--shadow-sm);
+}
+#navbar.scrolled .nav-logo { color: var(--navy); }
+#navbar.scrolled .nav-logo span { color: var(--blue); }
+#navbar.scrolled .nav-link { color: var(--gray-600); }
+#navbar.scrolled .nav-link:hover { color: var(--blue); }
+
+.nav-inner {
+  max-width: 1260px; margin: 0 auto;
+  height: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  gap: 32px;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.nav-logo span { color: var(--gold); }
+.nav-logo sub {
+  font-size: 0.55rem; font-weight: 400;
+  letter-spacing: 2px; text-transform: uppercase;
+  opacity: 0.7; display: block;
+  font-family: var(--font-body);
+  line-height: 1; margin-top: 1px;
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+  list-style: none; flex: 1; justify-content: center;
+}
+.nav-link {
+  font-size: 0.875rem; font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  padding: 8px 14px; border-radius: 6px;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+#navbar.scrolled .nav-link:hover { background: var(--blue-light); }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.btn-nav-phone {
+  font-size: 0.8rem; font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  display: flex; align-items: center; gap: 6px;
+  transition: var(--transition);
+}
+#navbar.scrolled .btn-nav-phone { color: var(--gray-600); }
+.btn-nav-phone:hover { opacity: 0.8; }
+
+.btn-nav-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #25d366;
+  color: #fff;
+  font-size: 0.82rem; font-weight: 600;
+  padding: 9px 18px; border-radius: 50px;
+  transition: var(--transition);
+  box-shadow: 0 2px 12px rgba(37,211,102,0.3);
+}
+.btn-nav-wa:hover { background: #1ebe5c; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 6px;
+  border: none; background: none;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+#navbar.scrolled .hamburger span { background: var(--navy); }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: var(--white);
+  padding: 20px 24px 28px;
+  box-shadow: var(--shadow-lg);
+  z-index: 999;
+  border-top: 1px solid var(--gray-200);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu ul { list-style: none; }
+.mobile-menu li { border-bottom: 1px solid var(--gray-50); }
+.mobile-menu a {
+  display: block; padding: 14px 0;
+  font-size: 1rem; font-weight: 500; color: var(--gray-600);
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--blue); }
+.mobile-menu .mm-wa {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 20px; background: #25d366; color: #fff;
+  padding: 14px; border-radius: 50px; font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  background:
+    linear-gradient(170deg, rgba(13,31,60,0.93) 0%, rgba(13,31,60,0.75) 60%, rgba(22,45,86,0.85) 100%),
+    url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=80') center/cover no-repeat;
+  display: flex; align-items: center;
+  padding: calc(var(--nav-h) + 60px) 5vw 80px;
+  position: relative; overflow: hidden;
+}
+#hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+  background: linear-gradient(to top, var(--white), transparent);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1260px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow-line {
+  width: 36px; height: 1px; background: var(--gold);
+}
+.hero-eyebrow-text {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 600; line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+h1 em { font-style: italic; color: var(--gold); }
+.hero-desc {
+  font-size: 1.05rem; font-weight: 300;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.8; margin-bottom: 40px;
+  max-width: 500px;
+}
+.hero-services-list {
+  display: flex; flex-direction: column; gap: 12px; margin-bottom: 44px;
+}
+.hero-sl-item {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.95rem; color: rgba(255,255,255,0.85); font-weight: 400;
+}
+.hero-sl-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(197,165,90,0.15);
+  border: 1px solid rgba(197,165,90,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #25d366, #1ebe5c);
+  color: #fff; padding: 15px 30px; border-radius: 50px;
+  font-size: 0.95rem; font-weight: 600;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+  transition: var(--transition);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.9rem; font-weight: 500;
+  padding: 15px 24px; border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: var(--transition);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.4); }
+
+/* Hero card */
+.hero-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  color: #fff;
+}
+.hc-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase; font-size: 0.72rem;
+}
+.hc-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px;
+}
+.hc-stat {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 18px 16px; text-align: center;
+}
+.hc-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem; font-weight: 700; color: var(--gold);
+  line-height: 1; display: block; margin-bottom: 6px;
+}
+.hc-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); font-weight: 400; }
+.hc-divider { height: 1px; background: rgba(255,255,255,0.08); margin-bottom: 24px; }
+.hc-rating { display: flex; align-items: center; gap: 12px; }
+.hc-stars { color: #f59e0b; font-size: 1.05rem; letter-spacing: 1px; }
+.hc-rating-text { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.4; }
+.hc-rating-text strong { color: var(--white); display: block; font-size: 0.95rem; }
+
+/* ═══════════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════════ */
+.section-wrap { max-width: 1260px; margin: 0 auto; padding: 0 40px; }
+section { padding: 100px 5vw; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: 16px;
+}
+.section-tag::before, .section-tag::after {
+  content: ''; display: block;
+  width: 24px; height: 1px; background: currentColor; opacity: 0.5;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600; line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--navy);
+}
+.section-sub {
+  font-size: 1rem; font-weight: 300;
+  color: var(--gray-600); line-height: 1.8;
+  max-width: 520px;
+}
+.text-center { text-align: center; }
+.text-center .section-sub { margin: 0 auto; }
+
+/* Fade animation */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════════ */
+#stats {
+  background: var(--navy);
+  padding: 0;
+}
+.stats-inner {
+  max-width: 1260px; margin: 0 auto; padding: 0 40px;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.stat-item {
+  padding: 36px 20px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.6rem; font-weight: 700;
+  color: var(--gold); display: block;
+  line-height: 1; margin-bottom: 8px;
+}
+.stat-label {
+  font-size: 0.8rem; color: rgba(255,255,255,0.5);
+  font-weight: 400; line-height: 1.4;
+}
+
+/* ═══════════════════════════════════════════════
+   SERVIÇOS
+═══════════════════════════════════════════════ */
+#servicos { background: var(--off-white); }
+.services-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; gap: 24px; margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  transition: var(--transition);
+  cursor: default;
+}
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); border-color: transparent; }
+.sc-top {
+  padding: 36px 32px 28px;
+}
+.sc-icon-wrap {
+  width: 56px; height: 56px; border-radius: 14px;
+  background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; margin-bottom: 24px;
+  transition: var(--transition);
+}
+.service-card:hover .sc-icon-wrap { background: var(--blue); }
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 600;
+  color: var(--navy); margin-bottom: 12px;
+}
+.service-card p {
+  font-size: 0.88rem; color: var(--gray-600);
+  line-height: 1.8; font-weight: 300;
+}
+.sc-bottom {
+  padding: 20px 32px 28px;
+  border-top: 1px solid var(--gray-50);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sc-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.75rem; font-weight: 600; color: var(--teal);
+  background: var(--teal-light); padding: 5px 12px; border-radius: 20px;
+}
+.sc-tag::before { content: '✓'; }
+.sc-arrow {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--blue-light); color: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: var(--transition);
+}
+.service-card:hover .sc-arrow { background: var(--blue); color: #fff; }
+
+/* ═══════════════════════════════════════════════
+   PROVA SOCIAL
+═══════════════════════════════════════════════ */
+#depoimentos { background: var(--white); }
+.dep-header { margin-bottom: 56px; }
+.dep-rating-row {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 24px;
+}
+.dep-big-num {
+  font-family: var(--font-display);
+  font-size: 3.8rem; font-weight: 700;
+  color: var(--navy); line-height: 1;
+}
+.dep-stars-col { display: flex; flex-direction: column; gap: 4px; }
+.dep-stars { color: #f59e0b; font-size: 1.2rem; }
+.dep-count { font-size: 0.8rem; color: var(--gray-400); }
+.dep-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.dep-card {
+  background: var(--off-white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  transition: var(--transition);
+  position: relative;
+}
+.dep-card:hover { box-shadow: var(--shadow-lg); border-color: var(--blue-light); }
+.dep-card::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 5rem; color: var(--blue-light);
+  position: absolute; top: 12px; right: 24px;
+  line-height: 1; pointer-events: none;
+}
+.dep-stars-sm { color: #f59e0b; font-size: 0.85rem; margin-bottom: 16px; }
+.dep-text {
+  font-size: 0.93rem; color: var(--gray-600);
+  line-height: 1.8; font-weight: 300;
+  margin-bottom: 24px; font-style: italic;
+}
+.dep-author { display: flex; align-items: center; gap: 12px; }
+.dep-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-light), var(--teal-light));
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  flex-shrink: 0; border: 2px solid var(--white);
+}
+.dep-name { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+.dep-role { font-size: 0.75rem; color: var(--gray-400); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════
+   SOBRE — QUEM SOU EU
+═══════════════════════════════════════════════ */
+#sobre {
+  background: var(--white);
+}
+.sobre-grid {
+  display: grid; grid-template-columns: 460px 1fr;
+  gap: 80px; align-items: center;
+}
+/* ── Foto ── */
+.sobre-foto-wrap { position: relative; }
+.sobre-foto-frame {
+  position: relative; z-index: 1;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  box-shadow: var(--shadow-xl);
+}
+.sobre-foto-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block;
+}
+.sobre-foto-placeholder {
+  width: 100%; height: 100%; min-height: 520px;
+  background: linear-gradient(160deg, var(--blue-light) 0%, var(--teal-light) 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+}
+.sobre-foto-placeholder .ph-icon { font-size: 6rem; }
+.sobre-foto-placeholder .ph-label {
+  font-size: 0.75rem; font-weight: 600; color: var(--blue);
+  letter-spacing: 2px; text-transform: uppercase;
+  text-align: center; line-height: 1.6; padding: 0 24px;
+}
+.sobre-badge {
+  position: absolute; bottom: 28px; left: -20px; z-index: 2;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; gap: 12px;
+}
+.sobre-badge-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.sobre-badge strong {
+  display: block; font-size: 0.95rem; font-weight: 700;
+  color: var(--navy); line-height: 1.2;
+  font-family: var(--font-display);
+}
+.sobre-badge small { font-size: 0.7rem; color: var(--gray-400); margin-top: 2px; display: block; }
+.sobre-foto-wrap::before {
+  content: '';
+  position: absolute; top: -16px; right: -16px;
+  width: 110px; height: 110px;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-lg);
+  opacity: 0.35; z-index: 0;
+  pointer-events: none;
+}
+/* ── Texto ── */
+.sobre-text h2 { color: var(--navy); margin-bottom: 6px; }
+.sobre-subtag {
+  color: var(--blue); font-size: 0.9rem; font-weight: 500;
+  margin-bottom: 24px; display: block;
+}
+.sobre-body {
+  font-size: 0.97rem; color: var(--gray-600);
+  line-height: 1.95; font-weight: 300; margin-bottom: 16px;
+}
+.sobre-quote-box {
+  border-left: 3px solid var(--gold);
+  padding: 14px 20px;
+  background: var(--gold-light);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 24px 0;
+  font-style: italic;
+  font-size: 0.97rem; color: var(--gray-600); line-height: 1.75;
+}
+.sobre-creds {
+  display: flex; flex-direction: column; gap: 10px; margin-top: 28px;
+}
+.sobre-cred {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.88rem; color: var(--gray-600); font-weight: 400;
+}
+.cred-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--teal); flex-shrink: 0;
+}
+.sobre-cta-row {
+  display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; align-items: center;
+}
+.btn-sobre-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #25d366, #1ebe5c);
+  color: #fff; padding: 13px 26px; border-radius: 50px;
+  font-size: 0.9rem; font-weight: 600;
+  box-shadow: 0 4px 18px rgba(37,211,102,0.35);
+  transition: var(--transition);
+}
+.btn-sobre-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.45); }
+.btn-sobre-insta {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--gray-600); font-size: 0.88rem; font-weight: 500;
+  padding: 13px 22px; border-radius: 50px;
+  border: 1px solid var(--gray-200); transition: var(--transition);
+}
+.btn-sobre-insta:hover { border-color: var(--blue); color: var(--blue); }
+
+/* ═══════════════════════════════════════════════
+   DIFERENCIAIS
+═══════════════════════════════════════════════ */
+#diferenciais { background: var(--off-white); }
+.dif-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 56px;
+}
+.dif-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.dif-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  opacity: 0; transition: var(--transition);
+}
+.dif-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.dif-card:hover::before { opacity: 1; }
+.dif-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 22px;
+}
+.dif-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--navy); margin-bottom: 10px;
+}
+.dif-card p {
+  font-size: 0.88rem; color: var(--gray-600);
+  line-height: 1.8; font-weight: 300;
+}
+
+/* ═══════════════════════════════════════════════
+   CTA
+═══════════════════════════════════════════════ */
+#cta {
+  background: linear-gradient(135deg, #0a4a96 0%, #0d1f3c 60%, #0a3d7a 100%);
+  position: relative; overflow: hidden;
+}
+#cta::before {
+  content: '';
+  position: absolute; top: -200px; right: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(197,165,90,0.08) 0%, transparent 70%);
+}
+.cta-inner {
+  max-width: 760px; margin: 0 auto; text-align: center;
+  position: relative; z-index: 1;
+}
+#cta .section-tag { color: var(--gold); justify-content: center; }
+#cta h2 { color: var(--white); margin-bottom: 20px; }
+#cta p { color: rgba(255,255,255,0.65); font-size: 1.05rem; font-weight: 300; line-height: 1.8; margin-bottom: 44px; }
+.cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-cta-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #25d366, #1ebe5c);
+  color: #fff; padding: 17px 34px; border-radius: 50px;
+  font-size: 1rem; font-weight: 600;
+  box-shadow: 0 8px 28px rgba(37,211,102,0.4);
+  transition: var(--transition);
+}
+.btn-cta-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(37,211,102,0.5); }
+.btn-cta-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.8);
+  padding: 17px 28px; border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.95rem; font-weight: 500;
+  transition: var(--transition);
+}
+.btn-cta-outline:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.cta-guarantee {
+  margin-top: 28px; display: flex;
+  align-items: center; justify-content: center;
+  gap: 24px; flex-wrap: wrap;
+}
+.cta-g-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.8rem; color: rgba(255,255,255,0.45);
+}
+.cta-g-item span { color: var(--teal); font-size: 0.9rem; }
+
+/* ═══════════════════════════════════════════════
+   LOCALIZAÇÃO
+═══════════════════════════════════════════════ */
+#localizacao { background: var(--white); }
+.loc-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: start; margin-top: 56px;
+}
+.loc-details { }
+.loc-item {
+  display: flex; gap: 18px; margin-bottom: 30px; align-items: flex-start;
+}
+.loc-icon-wrap {
+  width: 48px; height: 48px; border-radius: var(--radius-sm);
+  background: var(--blue-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem; flex-shrink: 0;
+  margin-top: 2px;
+}
+.loc-item h4 {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--blue);
+  margin-bottom: 4px;
+}
+.loc-item p { font-size: 0.93rem; color: var(--gray-600); line-height: 1.6; }
+.loc-map-block {
+  border-radius: var(--radius-lg); overflow: hidden;
+  background: linear-gradient(135deg, var(--blue-light), var(--teal-light));
+  height: 320px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 14px;
+  border: 1px solid var(--gray-200);
+  cursor: pointer; transition: var(--transition);
+}
+.loc-map-block:hover { box-shadow: var(--shadow-md); }
+.loc-map-icon { font-size: 3.5rem; }
+.loc-map-block strong { font-size: 1rem; font-weight: 600; color: var(--navy); }
+.loc-map-block small { font-size: 0.78rem; color: var(--gray-400); }
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer {
+  background: var(--navy);
+  padding: 60px 5vw 0;
+}
+.footer-grid {
+  max-width: 1260px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand { }
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--white); margin-bottom: 16px;
+}
+.footer-logo span { color: var(--gold); }
+.footer-desc {
+  font-size: 0.85rem; color: rgba(255,255,255,0.4);
+  line-height: 1.8; font-weight: 300; margin-bottom: 24px;
+}
+.footer-social { display: flex; gap: 10px; }
+.footer-soc-btn {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: var(--transition);
+}
+.footer-soc-btn:hover { background: var(--blue); }
+.footer-col h4 {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a {
+  font-size: 0.85rem; color: rgba(255,255,255,0.5);
+  transition: color 0.2s; font-weight: 300;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: 1260px; margin: 0 auto;
+  padding: 20px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; color: rgba(255,255,255,0.25);
+  flex-wrap: wrap; gap: 8px;
+}
+
+/* ═══════════════════════════════════════════════
+   FLOATING WA
+═══════════════════════════════════════════════ */
+.float-wa {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: linear-gradient(135deg, #25d366, #1abe58);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 28px rgba(37,211,102,0.45);
+  transition: var(--transition);
+  animation: pulse-wa 3s infinite;
+}
+.float-wa:hover { transform: scale(1.08); }
+@keyframes pulse-wa {
+  0%, 100% { box-shadow: 0 6px 28px rgba(37,211,102,0.45); }
+  50% { box-shadow: 0 6px 28px rgba(37,211,102,0.45), 0 0 0 10px rgba(37,211,102,0.08); }
+}
+.float-wa svg { width: 28px; height: 28px; }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .dep-grid { grid-template-columns: 1fr 1fr; }
+  .dif-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .sobre-grid { grid-template-columns: 1fr; gap: 48px; }
+  .sobre-badge { left: 0; bottom: 20px; }
+  .sobre-foto-wrap::before { display: none; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .btn-nav-phone { display: none; }
+  .hamburger { display: flex; }
+  .nav-inner { padding: 0 20px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .dep-grid { grid-template-columns: 1fr; }
+  .dif-grid { grid-template-columns: 1fr; }
+  .loc-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  section { padding: 72px 5vw; }
+  .section-wrap { padding: 0 20px; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.8rem; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .hero-btns { flex-direction: column; }
+  .cta-btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ░░ NAVBAR ░░ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      Dr. Hugo <span>Almeida</span>
+      <sub>Consultório Odontológico</sub>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#servicos" class="nav-link">Serviços</a></li>
+      <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
+      <li><a href="#sobre" class="nav-link">Sobre Nós</a></li>
+      <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
+      <li><a href="#localizacao" class="nav-link">Localização</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="tel:+5592992329098" class="btn-nav-phone">
+        📞 (92) 99232-9098
+      </a>
+      <a href="https://wa.me/5592992329098?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta!" target="_blank" class="btn-nav-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar Agora
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#sobre">Sobre Nós</a></li>
+    <li><a href="#diferenciais">Diferenciais</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+  </ul>
+  <a href="https://wa.me/5592992329098?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta!" target="_blank" class="mm-wa">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Agendar pelo WhatsApp
+  </a>
+</div>
+
+<!-- ░░ HERO ░░ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Consultório Odontológico em Manaus — AM</span>
+        <div class="hero-eyebrow-line"></div>
+      </div>
+      <h1 class="reveal reveal-delay-1">
+        Transformamos dor em alívio, <em>um sorriso de cada vez</em>
+      </h1>
+      <p class="hero-desc reveal reveal-delay-2">
+        Atendimento completo em Odontologia Estética, Reabilitação Oral, Ortodontia e urgências. Tratamentos personalizados com tecnologia avançada e materiais de excelência em Manaus.
+      </p>
+      <div class="hero-services-list reveal reveal-delay-2">
+        <div class="hero-sl-item"><div class="hero-sl-icon">🦷</div> Implantes Dentários com planejamento 3D</div>
+        <div class="hero-sl-item"><div class="hero-sl-icon">✨</div> Clareamento Dental — até 8 tons em uma sessão</div>
+        <div class="hero-sl-item"><div class="hero-sl-icon">😊</div> Ortodontia com alinhadores invisíveis</div>
+      </div>
+      <div class="hero-btns reveal reveal-delay-3">
+        <a href="https://wa.me/5592992329098?text=Olá,%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20avaliação!" target="_blank" class="btn-primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar Consulta Gratuita
+        </a>
+        <a href="#servicos" class="btn-secondary">Ver nossos serviços →</a>
+      </div>
+    </div>
+
+    <div class="hero-card reveal reveal-delay-2">
+      <div class="hc-title">Nossa Clínica em Números</div>
+      <div class="hc-stats">
+        <div class="hc-stat"><span class="hc-num">15+</span><span class="hc-label">Anos de experiência</span></div>
+        <div class="hc-stat"><span class="hc-num">2k+</span><span class="hc-label">Pacientes atendidos</span></div>
+        <div class="hc-stat"><span class="hc-num">3</span><span class="hc-label">Especializações</span></div>
+        <div class="hc-stat"><span class="hc-num">98%</span><span class="hc-label">Satisfação dos pacientes</span></div>
+      </div>
+      <div class="hc-divider"></div>
+      <div class="hc-rating">
+        <div>
+          <div class="hc-stars">★★★★★</div>
+        </div>
+        <div class="hc-rating-text">
+          <strong>5.0 no Google</strong>
+          24 avaliações verificadas
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ STATS BAR ░░ -->
+<div id="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-num">15+</span>
+      <span class="stat-label">Anos de excelência<br>em odontologia</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-num">24</span>
+      <span class="stat-label">Avaliações<br>5 estrelas</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-num">5.0★</span>
+      <span class="stat-label">Avaliação média<br>no Google</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <span class="stat-num">98%</span>
+      <span class="stat-label">Índice de satisfação<br>dos pacientes</span>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ SERVIÇOS ░░ -->
+<section id="servicos">
+  <div class="section-wrap">
+    <div class="services-header">
+      <div class="reveal">
+        <div class="section-tag">Nossos Serviços</div>
+        <h2>Tratamentos pensados<br>para o seu sorriso</h2>
+      </div>
+      <p class="section-sub reveal">Tecnologia de última geração aliada a um atendimento humanizado que coloca você em primeiro lugar.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="sc-top">
+          <div class="sc-icon-wrap">🦷</div>
+          <h3>Implantes Dentários</h3>
+          <p>Dentes fixos, naturais e duradouros. Utilizamos implantes de titânio com planejamento digital 3D para máxima precisão. O procedimento é confortável e o resultado, permanente.</p>
+        </div>
+        <div class="sc-bottom">
+          <div class="sc-tag">Resultado permanente</div>
+          <div class="sc-arrow">→</div>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="sc-top">
+          <div class="sc-icon-wrap">✨</div>
+          <h3>Clareamento Dental</h3>
+          <p>Clareamento profissional com LED de alta potência e géis clinicamente testados. Até 8 tons mais claro em uma única sessão, com resultado duradouro e sem sensibilidade.</p>
+        </div>
+        <div class="sc-bottom">
+          <div class="sc-tag">Resultado imediato</div>
+          <div class="sc-arrow">→</div>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="sc-top">
+          <div class="sc-icon-wrap">😊</div>
+          <h3>Ortodontia</h3>
+          <p>Aparelho convencional ou alinhadores invisíveis Invisalign. Corrija o alinhamento com conforto e discrição — ideal para adultos que querem resultado sem comprometer a aparência.</p>
+        </div>
+        <div class="sc-bottom">
+          <div class="sc-tag">Invisível e eficaz</div>
+          <div class="sc-arrow">→</div>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="sc-top">
+          <div class="sc-icon-wrap">💎</div>
+          <h3>Lentes de Contato Dental</h3>
+          <p>Facetas ultrafinas de porcelana que transformam o formato, a cor e o alinhamento dos dentes com o mínimo desgaste e o máximo estético. Resultado em apenas 2 consultas.</p>
+        </div>
+        <div class="sc-bottom">
+          <div class="sc-tag">Alta estética</div>
+          <div class="sc-arrow">→</div>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="sc-top">
+          <div class="sc-icon-wrap">🛡️</div>
+          <h3>Prevenção e Limpeza</h3>
+          <p>Consultas de avaliação, profilaxia profissional e orientação personalizada de higiene bucal. Prevenir é sempre o melhor e mais econômico tratamento.</p>
+        </div>
+        <div class="sc-bottom">
+          <div class="sc-tag">Saúde em dia</div>
+          <div class="sc-arrow">→</div>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="sc-top">
+          <div class="sc-icon-wrap">🔬</div>
+          <h3>Próteses Dentárias</h3>
+          <p>Próteses fixas e removíveis com materiais de alta qualidade e estética natural. Restaure a função mastigatória e a beleza do seu sorriso com precisão e conforto.</p>
+        </div>
+        <div class="sc-bottom">
+          <div class="sc-tag">Conforto e função</div>
+          <div class="sc-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ DEPOIMENTOS ░░ -->
+<section id="depoimentos">
+  <div class="section-wrap">
+    <div class="dep-header reveal">
+      <div class="section-tag">Depoimentos</div>
+      <h2>A voz de quem já transformou<br>seu sorriso conosco</h2>
+      <div class="dep-rating-row">
+        <div class="dep-big-num">5.0</div>
+        <div class="dep-stars-col">
+          <div class="dep-stars">★★★★★</div>
+          <div class="dep-count">Baseado em 24 avaliações no Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-text">Minha experiência foi de acolhimento e dedicação pelo profissionalismo do Dr. Hugo. Me senti muito bem atendida desde o primeiro contato!</p>
+        <div class="dep-author">
+          <div class="dep-avatar">👩</div>
+          <div>
+            <div class="dep-name">Mariana Costa</div>
+            <div class="dep-role">Paciente · Manaus — AM</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card reveal reveal-delay-1">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-text">Um excelente profissional, atencioso e gentil com seus pacientes. Nota 10, Dr. Hugo! Recomendo para toda a família.</p>
+        <div class="dep-author">
+          <div class="dep-avatar">👨</div>
+          <div>
+            <div class="dep-name">Ricardo Almeida</div>
+            <div class="dep-role">Paciente · Manaus — AM</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card reveal reveal-delay-2">
+        <div class="dep-stars-sm">★★★★★</div>
+        <p class="dep-text">Recomendo ele para todos que buscam um dentista de confiança. Atendimento humanizado, ambiente acolhedor e resultados incríveis!</p>
+        <div class="dep-author">
+          <div class="dep-avatar">👩</div>
+          <div>
+            <div class="dep-name">Fernanda Lima</div>
+            <div class="dep-role">Paciente · Manaus — AM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ SOBRE — QUEM SOU EU ░░ -->
+<section id="sobre">
+  <div class="section-wrap">
+    <div class="sobre-grid">
+
+      <!-- FOTO -->
+      <div class="sobre-foto-wrap reveal">
+        <div class="sobre-foto-frame">
+          <!--
+            ╔══════════════════════════════════════╗
+            ║  SUBSTITUA A SUA FOTO AQUI           ║
+            ║  Troque o src abaixo pelo caminho    ║
+            ║  da sua foto, ex:                    ║
+            ║  src="foto-dr-hugo.jpg"              ║
+            ╚══════════════════════════════════════╝
+          -->
+          <img src="src/1.png" alt="Dr. Hugo Almeida — Cirurgião-Dentista em Manaus"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="sobre-foto-placeholder" style="display:none;">
+            <span class="ph-icon">👨‍⚕️</span>
+            <span class="ph-label">Substitua pelo<br>caminho da sua foto:<br>src="sua-foto.jpg"</span>
+          </div>
+        </div>
+        <div class="sobre-badge">
+          <div class="sobre-badge-icon">⭐</div>
+          <div>
+            <strong>5,0 no Google</strong>
+            <small>24 avaliações verificadas</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXTO -->
+      <div class="sobre-text reveal reveal-delay-1">
+        <div class="section-tag">Quem Sou Eu</div>
+        <h2>Dr. Hugo Almeida</h2>
+        <span class="sobre-subtag">Cirurgião-Dentista · Manaus — AM</span>
+
+        <p class="sobre-body">Sou o Dr. Hugo Almeida, cirurgião-dentista com atuação completa em Odontologia Estética, Reabilitação Oral, Ortodontia e atendimentos de urgência aqui em Manaus.</p>
+        <p class="sobre-body">Acredito que cada paciente merece um atendimento humanizado, personalizado e sem pressa. Por isso, cada consulta começa com uma escuta genuína — porque entender a sua história faz parte do tratamento.</p>
+
+        <div class="sobre-quote-box">
+          "Meu objetivo é transformar dor em alívio e devolver a você a confiança de sorrir. Um sorriso de cada vez."
+        </div>
+
+        <div class="sobre-creds">
+          <div class="sobre-cred"><div class="cred-dot"></div> Odontologia Estética e Reabilitação Oral</div>
+          <div class="sobre-cred"><div class="cred-dot"></div> Ortodontia e Aparelhos Dentários</div>
+          <div class="sobre-cred"><div class="cred-dot"></div> Implantes, Próteses e Cirurgias</div>
+          <div class="sobre-cred"><div class="cred-dot"></div> Atendimento de Urgências Odontológicas</div>
+          <div class="sobre-cred"><div class="cred-dot"></div> Exames realizados na hora · Tecnologia avançada</div>
+        </div>
+
+        <div class="sobre-cta-row">
+          <a href="https://wa.me/5592992329098?text=Olá,%20Dr.%20Hugo!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" class="btn-sobre-wa">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar com o Dr. Hugo
+          </a>
+          <a href="https://instagram.com" target="_blank" class="btn-sobre-insta">
+            📸 Instagram
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ░░ DIFERENCIAIS ░░ -->
+<section id="diferenciais">
+  <div class="section-wrap">
+    <div class="text-center reveal">
+      <div class="section-tag">Por que nos escolher</div>
+      <h2>Uma experiência diferente<br>em cada detalhe</h2>
+      <p class="section-sub">Do agendamento ao pós-tratamento, cada passo foi pensado para que você se sinta seguro, confortável e bem cuidado.</p>
+    </div>
+    <div class="dif-grid">
+      <div class="dif-card reveal">
+        <div class="dif-icon">🖥️</div>
+        <h3>Tecnologia 3D</h3>
+        <p>Planejamento digital com tomografia cone beam e scanner intraoral para diagnósticos precisos e resultados previsíveis.</p>
+      </div>
+      <div class="dif-card reveal reveal-delay-1">
+        <div class="dif-icon">💊</div>
+        <h3>Atendimento Sem Dor</h3>
+        <p>Protocolos modernos de anestesia e sedação consciente. Você relaxa enquanto cuidamos do seu sorriso com total segurança.</p>
+      </div>
+      <div class="dif-card reveal reveal-delay-2">
+        <div class="dif-icon">💳</div>
+        <h3>Facilidade no Pagamento</h3>
+        <p>Parcelamento em até 24x sem juros, aceitamos planos odontológicos e diversas bandeiras de cartão.</p>
+      </div>
+      <div class="dif-card reveal">
+        <div class="dif-icon">📍</div>
+        <h3>Localização Central</h3>
+        <p>No bairro Nova Cidade, em Manaus — AM, de fácil acesso para toda a cidade.</p>
+      </div>
+      <div class="dif-card reveal reveal-delay-1">
+        <div class="dif-icon">⏰</div>
+        <h3>Horários Flexíveis</h3>
+        <p>Atendemos de segunda a sábado no período da tarde e noite — para encaixar na sua rotina sem complicação.</p>
+      </div>
+      <div class="dif-card reveal reveal-delay-2">
+        <div class="dif-icon">🤝</div>
+        <h3>Atendimento Humanizado</h3>
+        <p>Cada consulta começa com uma escuta genuína. Você não é apenas mais um paciente — é o centro de cada decisão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ CTA ░░ -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="reveal">
+      <div class="section-tag">Dê o Primeiro Passo</div>
+      <h2>Você está a uma mensagem do sorriso que sempre quis</h2>
+      <p>Agende sua avaliação gratuita agora mesmo. Sem compromisso, sem fila de espera — atendemos você hoje.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/5592992329098?text=Olá,%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20minha%20avaliação%20gratuita!" target="_blank" class="btn-cta-wa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Quero Minha Avaliação Gratuita
+        </a>
+        <a href="tel:+5592992329098" class="btn-cta-outline">📞 Ligar agora</a>
+      </div>
+      <div class="cta-guarantee">
+        <div class="cta-g-item"><span>✓</span> Sem compromisso</div>
+        <div class="cta-g-item"><span>✓</span> 1ª consulta gratuita</div>
+        <div class="cta-g-item"><span>✓</span> Resposta em minutos</div>
+        <div class="cta-g-item"><span>✓</span> Atendemos hoje</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ LOCALIZAÇÃO ░░ -->
+<section id="localizacao">
+  <div class="section-wrap">
+    <div class="reveal">
+      <div class="section-tag">Localização</div>
+      <h2>Fácil de chegar,<br>impossível de esquecer</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-details reveal">
+        <div class="loc-item">
+          <div class="loc-icon-wrap">📍</div>
+          <div>
+            <h4>Endereço</h4>
+            <p>Tv. Sacramento, 138 - Quadra 180<br>Nova Cidade, Manaus — AM, CEP 69097-282</p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon-wrap">📞</div>
+          <div>
+            <h4>Telefone & WhatsApp</h4>
+            <p>(92) 99232-9098</p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon-wrap">✉️</div>
+          <div>
+            <h4>E-mail</h4>
+            <p>contato@drhugoalmeida.com.br</p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon-wrap">🕐</div>
+          <div>
+            <h4>Horário de Atendimento</h4>
+            <p>Segunda a Sábado: 14h às 20h<br>(Verifique horários atualizados)</p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon-wrap">🚇</div>
+          <div>
+            <h4>Como Chegar</h4>
+            <p>Bairro Nova Cidade, Manaus — AM<br>Fácil acesso de carro e mototáxi</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="loc-map-block">
+          <div class="loc-map-icon">🗺️</div>
+          <strong>Nova Cidade, Manaus — AM</strong>
+          <small>Clique para abrir no Google Maps</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Dr. Hugo <span>Almeida</span></div>
+      <p class="footer-desc">Consultório odontológico em Manaus com atuação completa em Estética, Reabilitação Oral, Ortodontia e urgências. Porque todo mundo merece sorrir com confiança.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com" target="_blank" class="footer-soc-btn">📸</a>
+        <a href="#" class="footer-soc-btn">👍</a>
+        <a href="#" class="footer-soc-btn">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#servicos">Implantes Dentários</a></li>
+        <li><a href="#servicos">Clareamento Dental</a></li>
+        <li><a href="#servicos">Ortodontia</a></li>
+        <li><a href="#servicos">Lentes de Contato</a></li>
+        <li><a href="#servicos">Próteses</a></li>
+        <li><a href="#servicos">Prevenção</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Clínica</h4>
+      <ul>
+        <li><a href="#sobre">Sobre Nós</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#cta">Agendamento</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="tel:+5592992329098">(92) 99232-9098</a></li>
+        <li><a href="mailto:contato@drhugoalmeida.com.br">contato@drhugoalmeida.com.br</a></li>
+        <li><a href="#">Nova Cidade, Manaus — AM</a></li>
+        <li><a href="#">Seg–Sáb: 14h–20h</a></li>
+        <li><a href="#">Horários sob consulta</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Dr. Hugo Almeida — Consultório Odontológico · Manaus — AM. Todos os direitos reservados.</span>
+    <span>Desenvolvido com ♥ para transformar sorrisos</span>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/5592992329098?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta!" target="_blank" class="float-wa" title="Fale conosco">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // ── Navbar scroll behavior
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  // ── Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Active nav link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#' + current
+        ? (navbar.classList.contains('scrolled') ? 'var(--blue)' : '#fff')
+        : '';
+      l.style.fontWeight = l.getAttribute('href') === '#' + current ? '600' : '';
+    });
+  });
+
+  // ── Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
